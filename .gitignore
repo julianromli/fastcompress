@@ -1,0 +1,56 @@
+# FFmpeg binaries
+ffmpeg.exe
+ffmpeg
+
+# Compressed videos (output)
+*_compressed.*
+
+# Test/sample videos
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.flv
+*.wmv
+*.m4v
+
+# Except example videos (if you add any)
+!example_*.mp4
+!sample_*.mp4
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Build artifacts
+*.pyc
+__pycache__/
+
+# Environment
+.env
+.env.local
