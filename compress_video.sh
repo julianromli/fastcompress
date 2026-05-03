@@ -367,22 +367,25 @@ show_compression_menu() {
     echo -e "  ${WHITE}1.${NC} ${GREEN}High Quality${NC}   ${GRAY}(CRF 23, ~80% original size)${NC}"
     echo -e "     ${DARKGRAY}└─ Preset: medium, Audio: 192k${NC}"
     echo ""
-    echo -e "  ${WHITE}2.${NC} ${YELLOW}Medium Quality${NC} ${GRAY}(CRF 28, ~60% original size)${NC}"
+    echo -e "  ${WHITE}2.${NC} ${BLUE}Similar${NC}        ${GRAY}(CRF 23, ~80% original size)${NC}"
+    echo -e "     ${DARKGRAY}└─ Preset: medium, Audio: 320k${NC}"
+    echo ""
+    echo -e "  ${WHITE}3.${NC} ${YELLOW}Medium Quality${NC} ${GRAY}(CRF 28, ~60% original size)${NC}"
     echo -e "     ${DARKGRAY}└─ Preset: medium, Audio: 128k${NC}"
     echo ""
-    echo -e "  ${WHITE}3.${NC} ${MAGENTA}Low Quality${NC}    ${GRAY}(CRF 32, ~40% original size)${NC}"
+    echo -e "  ${WHITE}4.${NC} ${MAGENTA}Low Quality${NC}    ${GRAY}(CRF 32, ~40% original size)${NC}"
     echo -e "     ${DARKGRAY}└─ Preset: fast, Audio: 96k${NC}"
     echo ""
-    echo -e "  ${WHITE}4.${NC} ${CYAN}Custom Settings${NC}"
+    echo -e "  ${WHITE}5.${NC} ${CYAN}Custom Settings${NC}"
     echo -e "     ${DARKGRAY}└─ Manual CRF and preset configuration${NC}"
     echo ""
     
     while true; do
-        echo -ne "${CYAN}Select option (1-4): ${NC}"
+        echo -ne "${CYAN}Select option (1-5): ${NC}"
         read choice
         case $choice in
-            1|2|3|4) echo "$choice"; return ;;
-            *) echo -e "${RED}Invalid selection. Please enter 1-4.${NC}" ;;
+            1|2|3|4|5) echo "$choice"; return ;;
+            *) echo -e "${RED}Invalid selection. Please enter 1-5.${NC}" ;;
         esac
     done
 }
@@ -395,12 +398,15 @@ get_compression_parameters() {
             echo "23 medium 192k High Quality"
             ;;
         2)
-            echo "28 medium 128k Medium Quality"
+            echo "23 medium 320k Similar"
             ;;
         3)
-            echo "32 fast 96k Low Quality"
+            echo "28 medium 128k Medium Quality"
             ;;
         4)
+            echo "32 fast 96k Low Quality"
+            ;;
+        5)
             echo ""
             echo -e "${CYAN}[CUSTOM SETTINGS]${NC}"
             echo ""

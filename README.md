@@ -23,7 +23,7 @@ FastCompress automatically downloads FFmpeg, detects your videos, and compresses
 ## ✨ Features
 
 - 🚀 **Zero Configuration** - Auto-downloads and installs FFmpeg on first run
-- 🎯 **Smart Presets** - High, Medium, Low quality options + Custom mode
+- 🎯 **Smart Presets** - High, Similar, Medium, Low quality options + Custom mode
 - 🔍 **Interactive UI** - Arrow key navigation & real-time search (PowerShell)
 - 📊 **Detailed Statistics** - File size, reduction percentage, compression time
 - 🖥️ **Cross-Platform** - Windows (PowerShell & CMD) and macOS support
@@ -125,9 +125,10 @@ On first run, FastCompress will:
 #### 3️⃣ **Choose Quality Preset**
 ```
 1. High Quality   (CRF 23) → 80% original size, excellent quality
-2. Medium Quality (CRF 28) → 60% original size, very good quality
-3. Low Quality    (CRF 32) → 40% original size, good quality
-4. Custom         → Set your own CRF and preset
+2. Similar        (CRF 23) → 80% original size, same as High with 320k audio
+3. Medium Quality (CRF 28) → 60% original size, very good quality
+4. Low Quality    (CRF 32) → 40% original size, good quality
+5. Custom         → Set your own CRF and preset
 ```
 
 #### 4️⃣ **Confirm & Compress**
@@ -156,7 +157,7 @@ On first run, FastCompress will:
     presentation.avi                  425.12 MB  [AVI]
 
 [4/5] Select compression quality
-  Select option: 2 (Medium Quality)
+  Select option: 3 (Medium Quality)
 
 [5/5] Confirmation
   Input:  vacation.mp4
@@ -181,6 +182,7 @@ File Size Comparison:
 | Preset | CRF | Quality | Use Case | File Size |
 |--------|-----|---------|----------|-----------|
 | **High** | 23 | ⭐⭐⭐⭐⭐ Excellent | Archival, professional | ~80% original |
+| **Similar** | 23 | ⭐⭐⭐⭐⭐ Excellent | Preserve audio quality at 320k | ~80% original |
 | **Medium** | 28 | ⭐⭐⭐⭐ Very Good | YouTube, sharing | ~60% original |
 | **Low** | 32 | ⭐⭐⭐ Good | Drafts, previews | ~40% original |
 | **Custom** | 0-51 | Variable | Advanced users | Variable |
@@ -192,6 +194,12 @@ File Size Comparison:
 - Professional content, archival
 - When quality matters most
 - Minimal visible quality loss
+
+**🔊 Similar (CRF 23)**
+- Same video settings as High
+- Uses 320k audio bitrate
+- Good when audio fidelity matters more
+- Best for music, performances, or master-like copies
 
 **🎯 Medium Quality (CRF 28)** ⭐ Most Popular
 - YouTube uploads
@@ -432,7 +440,7 @@ If FastCompress helped you, please:
 - ✅ Windows CMD version
 - ✅ Auto FFmpeg download
 - ✅ Interactive file selection
-- ✅ 4 compression presets
+- ✅ 5 compression presets
 - ✅ Detailed statistics
 - ✅ Progress indicators
 - 📚 Comprehensive documentation

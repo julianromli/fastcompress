@@ -378,25 +378,29 @@ echo.
 echo   1. High Quality   (CRF 23, ~80%% original size)
 echo      Preset: medium, Audio: 192k
 echo.
-echo   2. Medium Quality (CRF 28, ~60%% original size)
+echo   2. Similar        (CRF 23, ~80%% original size)
+echo      Preset: medium, Audio: 320k
+echo.
+echo   3. Medium Quality (CRF 28, ~60%% original size)
 echo      Preset: medium, Audio: 128k
 echo.
-echo   3. Low Quality    (CRF 32, ~40%% original size)
+echo   4. Low Quality    (CRF 32, ~40%% original size)
 echo      Preset: fast, Audio: 96k
 echo.
-echo   4. Custom Settings
+echo   5. Custom Settings
 echo      Manual CRF and preset configuration
 echo.
 
 :compression_menu_loop
-set /p "MENU_CHOICE=Select option (1-4): "
+set /p "MENU_CHOICE=Select option (1-5): "
 
 if "%MENU_CHOICE%"=="1" exit /b 0
 if "%MENU_CHOICE%"=="2" exit /b 0
 if "%MENU_CHOICE%"=="3" exit /b 0
 if "%MENU_CHOICE%"=="4" exit /b 0
+if "%MENU_CHOICE%"=="5" exit /b 0
 
-echo Invalid selection. Please enter 1-4.
+echo Invalid selection. Please enter 1-5.
 goto :compression_menu_loop
 
 :get_compression_parameters
@@ -411,6 +415,14 @@ if "%choice%"=="1" (
 )
 
 if "%choice%"=="2" (
+    set "CRF=23"
+    set "PRESET=medium"
+    set "AUDIO_BITRATE=320k"
+    set "QUALITY_NAME=Similar"
+    goto :eof
+)
+
+if "%choice%"=="3" (
     set "CRF=28"
     set "PRESET=medium"
     set "AUDIO_BITRATE=128k"
@@ -418,7 +430,7 @@ if "%choice%"=="2" (
     goto :eof
 )
 
-if "%choice%"=="3" (
+if "%choice%"=="4" (
     set "CRF=32"
     set "PRESET=fast"
     set "AUDIO_BITRATE=96k"
@@ -426,7 +438,7 @@ if "%choice%"=="3" (
     goto :eof
 )
 
-if "%choice%"=="4" (
+if "%choice%"=="5" (
     echo.
     echo [CUSTOM SETTINGS]
     echo.

@@ -89,16 +89,21 @@ function Show-CompressionMenu {
     Write-Host "     └─ Preset: medium, Audio: 192k" -ForegroundColor DarkGray
     Write-Host ""
     Write-Host "  2. " -NoNewline -ForegroundColor White
+    Write-Host "Similar        " -NoNewline -ForegroundColor Blue
+    Write-Host "(CRF 23, ~80% original size)" -ForegroundColor Gray
+    Write-Host "     └─ Preset: medium, Audio: 320k" -ForegroundColor DarkGray
+    Write-Host ""
+    Write-Host "  3. " -NoNewline -ForegroundColor White
     Write-Host "Medium Quality " -NoNewline -ForegroundColor Yellow
     Write-Host "(CRF 28, ~60% original size)" -ForegroundColor Gray
     Write-Host "     └─ Preset: medium, Audio: 128k" -ForegroundColor DarkGray
     Write-Host ""
-    Write-Host "  3. " -NoNewline -ForegroundColor White
+    Write-Host "  4. " -NoNewline -ForegroundColor White
     Write-Host "Low Quality    " -NoNewline -ForegroundColor Magenta
     Write-Host "(CRF 32, ~40% original size)" -ForegroundColor Gray
     Write-Host "     └─ Preset: fast, Audio: 96k" -ForegroundColor DarkGray
     Write-Host ""
-    Write-Host "  4. " -NoNewline -ForegroundColor White
+    Write-Host "  5. " -NoNewline -ForegroundColor White
     Write-Host "Custom Settings" -ForegroundColor Cyan
     Write-Host "     └─ Manual CRF and preset configuration" -ForegroundColor DarkGray
     Write-Host ""
@@ -124,13 +129,21 @@ function Get-CompressionParameters {
         }
         2 {
             return @{
+                CRF = 23
+                Preset = "medium"
+                AudioBitrate = "320k"
+                QualityName = "Similar"
+            }
+        }
+        3 {
+            return @{
                 CRF = 28
                 Preset = "medium"
                 AudioBitrate = "128k"
                 QualityName = "Medium Quality"
             }
         }
-        3 {
+        4 {
             return @{
                 CRF = 32
                 Preset = "fast"
@@ -138,7 +151,7 @@ function Get-CompressionParameters {
                 QualityName = "Low Quality"
             }
         }
-        4 {
+        5 {
             Write-Host "`n[CUSTOM SETTINGS]" -ForegroundColor Cyan
             
             # Get CRF value
@@ -915,11 +928,11 @@ Write-Host "[4/5] Select compression quality" -ForegroundColor Yellow
 Show-CompressionMenu
 
 do {
-    Write-Host "Select option (1-4): " -NoNewline -ForegroundColor Cyan
+    Write-Host "Select option (1-5): " -NoNewline -ForegroundColor Cyan
     $choice = Read-Host
-    $validChoice = $choice -match '^[1-4]$'
+    $validChoice = $choice -match '^[1-5]$'
     if (-not $validChoice) {
-        Write-Host "Invalid selection. Please enter 1-4." -ForegroundColor Red
+        Write-Host "Invalid selection. Please enter 1-5." -ForegroundColor Red
     }
 } while (-not $validChoice)
 
